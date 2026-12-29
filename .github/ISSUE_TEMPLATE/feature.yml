@@ -1,0 +1,32 @@
+name: Feature request
+description: Ask for a change to Shipboard. The analyst agent checks it before an agent builds it.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write what you want, not how to build it. The analyst agent checks that the issue is **small** and **clear**.
+        It never invents acceptance criteria, so write them yourself.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What should change?
+      description: One or two sentences, from the user's point of view.
+      placeholder: As a user, I want to ... so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: One checkable statement per line. These are what the pull request is reviewed against.
+      placeholder: |
+        - [ ] The board shows ...
+        - [ ] A test covers ...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional links, screenshots or constraints.

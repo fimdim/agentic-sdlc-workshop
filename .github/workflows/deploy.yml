@@ -1,0 +1,93 @@
+name: Deploy
+
+# Publishes site/ to GitHub Pages whenever main changes, then checks that the live site runs the commit that was deployed.
+# One-time setup: Settings -> Pages -> Source: GitHub Actions (npm run setup -- --apply does it for you).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      deploy: ${{ steps.pages.outputs.deploy }}
+    steps:
+      - name: Check whether this repository should deploy
+        id: pages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          settings=$(gh api "repos/$GITHUB_REPOSITORY" --jq '[.is_template, .has_pages] | @tsv')
+          case "$settings" in
+            $'false\ttrue') echo "deploy=true" >> "$GITHUB_OUTPUT" ;;
+            $'true\ttrue'|$'true\tfalse'|$'false\tfalse')
+              echo "Skipping Pages deployment: this is a template or Pages is not enabled."
+              echo "deploy=false" >> "$GITHUB_OUTPUT"
+              ;;
+            *) echo "::error::Could not determine template and Pages settings."; exit 1 ;;
+          esac
+
+  build:
+    name: build
+    needs: preflight
+    if: ${{ needs.preflight.outputs.deploy == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Test before deploying
+        run: npm test
+      - name: Stamp the version
+        run: node scripts/workshop/stamp-version.mjs
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Add required reviewers to this environment (Settings -> Environments -> github-pages) to approve each release.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  smoke:
+    name: smoke test
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Pages sites may require sign-in. Verify the footer manually for private repositories.
+    if: ${{ !github.event.repository.private }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Check the live version
+        run: node scripts/workshop/smoke-test.mjs "${{ needs.deploy.outputs.page_url }}" "${{ github.sha }}"

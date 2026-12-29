@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in Shipboard does not work as it should.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give the analyst agent enough to reproduce the bug. Issues without steps to reproduce go back to you with questions.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the board
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will we know it is fixed?
+      placeholder: |
+        - [ ] ...

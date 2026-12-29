@@ -1,0 +1,10 @@
+# Dependabot version updates.
+# Only the github-actions ecosystem: Shipboard has no npm dependencies, so there is
+# nothing for the npm ecosystem to update. Dependabot opens pull requests that bump
+# the versioned actions used in .github/workflows (for example actions/checkout@v6).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

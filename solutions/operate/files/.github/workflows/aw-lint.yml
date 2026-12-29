@@ -1,0 +1,62 @@
+# Fails when an agentic workflow's Markdown and its compiled .lock.yml are out of sync,
+# or when a workflow no longer passes strict-mode compilation.
+# The repository pins no gh-aw version: the check uses the version recorded in the lock files,
+# so it always compiles with the same version as the person who committed them.
+name: Agentic workflow lint
+
+on:
+  pull_request:
+    paths: [".github/workflows/**", ".github/agents/**", ".github/aw/**"]
+  push:
+    branches: [main]
+    paths: [".github/workflows/**", ".github/agents/**", ".github/aw/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read the gh-aw version from the lock files
+        id: version
+        run: |
+          shopt -s nullglob
+          locks=(.github/workflows/*.lock.yml)
+          if [ ${#locks[@]} -eq 0 ]; then
+            echo "::error::No .lock.yml file found. Run 'gh aw compile --strict' locally and commit the lock files."
+            exit 1
+          fi
+          versions=$(sed -n 's/^# gh-aw-metadata: .*"compiler_version":"\([^"]*\)".*/\1/p' "${locks[@]}" | sort -u)
+          if [ "$(printf '%s\n' "$versions" | grep -c .)" -ne 1 ]; then
+            echo "::error::The lock files do not record one gh-aw version (found: $(echo $versions)). Run 'gh aw compile --strict' locally and commit all .lock.yml files."
+            exit 1
+          fi
+          echo "version=$versions" >> "$GITHUB_OUTPUT"
+          echo "The lock files were compiled with gh-aw $versions."
+      - name: Tell when a newer gh-aw is available
+        env:
+          GH_TOKEN: ${{ github.token }}
+          USED: ${{ steps.version.outputs.version }}
+        run: |
+          latest=$(gh api repos/github/gh-aw/releases/latest --jq .tag_name) || exit 0
+          if [ "$latest" != "$USED" ]; then
+            echo "::notice::gh-aw $latest is available; these lock files use $USED. To upgrade, run 'gh extension upgrade gh-aw' and 'gh aw compile --strict', then commit .github."
+          fi
+      - name: Install gh-aw ${{ steps.version.outputs.version }}
+        uses: github/gh-aw/actions/setup-cli@main
+        with:
+          version: ${{ steps.version.outputs.version }}
+      - name: Compile in strict mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh aw compile --strict
+      - name: Lock files match their sources
+        run: |
+          if ! git diff --exit-code -- .github/; then
+            echo "::error::Run 'gh aw compile' locally and commit the updated .lock.yml files."
+            exit 1
+          fi

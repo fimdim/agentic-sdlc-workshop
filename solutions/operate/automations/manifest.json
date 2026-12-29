@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "api_version": "2026-03-10",
+  "groups": [
+    {
+      "name": "Agentic SDLC workshop",
+      "description": "Automations built in the Agentic SDLC Workshop: the weekly factory report."
+    }
+  ],
+  "labels": [
+    {
+      "name": "agent:ready",
+      "color": "0e8a16",
+      "description": "The analyst checked the issue: an agent can work on it"
+    },
+    {
+      "name": "agent:needs-info",
+      "color": "fbca04",
+      "description": "The analyst needs answers from a person before an agent can start"
+    },
+    {
+      "name": "agent:blocked",
+      "color": "b60205",
+      "description": "Out of scope for agents or a stage failed: a person decides"
+    },
+    {
+      "name": "type:bug",
+      "color": "d73a4a",
+      "description": "Something does not work as documented"
+    },
+    {
+      "name": "type:feature",
+      "color": "a2eeef",
+      "description": "A new capability or a change in behavior"
+    },
+    {
+      "name": "type:docs",
+      "color": "0075ca",
+      "description": "Documentation only"
+    },
+    {
+      "name": "type:question",
+      "color": "d876e3",
+      "description": "A question rather than a change request"
+    }
+  ],
+  "automations": [
+    {
+      "name": "Weekly factory report",
+      "type": "shared",
+      "file": "weekly-factory-report.json",
+      "prompt_file": "weekly-factory-report.prompt.md"
+    }
+  ]
+}

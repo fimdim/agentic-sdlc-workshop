@@ -1,0 +1,11 @@
+# Code owners for Shipboard.
+#
+# A code owner is requested for review when a pull request changes files they own.
+# Code owners are not requested on draft pull requests; they are notified when the draft is marked ready for review.
+# This workshop does not make code-owner approval a merge requirement, so CODEOWNERS only requests a reviewer.
+# Owners need write access to the repository, and the last matching line wins.
+#
+# To use this file, add a line like the one below with your own account, then remove the "#" at the start of it.
+# Use your GitHub handle, not an email address. Without a line, this file does nothing.
+#
+# * @<your-account>

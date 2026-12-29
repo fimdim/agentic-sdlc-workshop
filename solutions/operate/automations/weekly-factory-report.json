@@ -1,0 +1,28 @@
+{
+  "name": "Weekly factory report",
+  "type": "shared",
+  "enabled": true,
+  "model": "auto",
+  "require_actor_write_permission": true,
+  "group": "Agentic SDLC workshop",
+  "tools": [
+    "github/list_issues",
+    "github/search_issues",
+    "github/issue_read",
+    "github/list_pull_requests",
+    "github/search_pull_requests",
+    "github/pull_request_read",
+    "github/actions_list",
+    "github/create_issue"
+  ],
+  "triggers": {
+    "interval": {
+      "cadence": [
+        "weekly"
+      ],
+      "day_of_week": 1,
+      "hour_utc": 7,
+      "minute_utc": 0
+    }
+  }
+}

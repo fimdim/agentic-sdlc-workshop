@@ -1,0 +1,23 @@
+name: Copilot setup steps
+
+# Runs before Copilot cloud agent starts working, so it can run the tests. Nothing is installed:
+# Shipboard has no dependencies. The job must be named copilot-setup-steps.
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+  pull_request:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Check that the tests run
+        run: npm test

@@ -1,0 +1,35 @@
+{
+  "labs": [
+    {
+      "id": "module-0",
+      "title": "Module 0 · Repository instructions, the issue-analyst agent and the Copilot setup steps",
+      "requires": []
+    },
+    {
+      "id": "analyse",
+      "title": "Module 1 · Issue analyst workflow: it labels and comments, a person assigns Copilot",
+      "requires": ["module-0"]
+    },
+    {
+      "id": "assign",
+      "title": "Module 2 · Issue analyst workflow with a daily AI credit cap",
+      "requires": ["module-0"]
+    },
+    {
+      "id": "review",
+      "title": "Module 3 · Review instructions, pull request template and CODEOWNERS",
+      "requires": []
+    },
+    {
+      "id": "operate",
+      "title": "Module 5 · Weekly factory report automation and the lock-file check",
+      "requires": [],
+      "automations": true
+    },
+    {
+      "id": "security",
+      "title": "Module 6 · Dependabot, dependency review and a CodeQL-ready workflow set (optional)",
+      "requires": []
+    }
+  ]
+}

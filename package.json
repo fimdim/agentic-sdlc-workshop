@@ -1,0 +1,25 @@
+{
+  "name": "agentic-sdlc-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agentic SDLC Workshop: take one issue from idea to deployment with a GitHub agentic workflow, Copilot cloud agent, Copilot code review, GitHub Pages and a Copilot automation for the weekly report.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node scripts/workshop/serve.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "setup": "node scripts/workshop/setup.mjs",
+    "labels": "node scripts/workshop/labels.mjs",
+    "seed": "node scripts/workshop/seed-issues.mjs",
+    "reset": "node scripts/workshop/reset.mjs",
+    "doctor": "node scripts/workshop/doctor.mjs",
+    "track": "node scripts/workshop/tracker.mjs",
+    "solution": "node scripts/workshop/solution.mjs",
+    "solutions:compile": "node scripts/workshop/compile-solutions.mjs",
+    "canvas:primer": "node scripts/workshop/vendor-primer.mjs",
+    "automations": "node scripts/automations/apply.mjs",
+    "automations:export": "node scripts/automations/snapshot.mjs export",
+    "automations:import": "node scripts/automations/snapshot.mjs import",
+    "automations:catalog": "node scripts/automations/catalog.mjs"
+  }
+}

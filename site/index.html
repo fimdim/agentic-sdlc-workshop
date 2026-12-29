@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shipboard · idea board</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Shipboard</h1>
+        <p class="tagline">Move ideas from <strong>Idea</strong> to <strong>Shipped</strong>.</p>
+      </div>
+      <p id="summary" class="summary" role="status" aria-live="polite"></p>
+    </header>
+
+    <main>
+      <form id="add-form" class="add-form" autocomplete="off">
+        <label for="new-title">New idea</label>
+        <input id="new-title" name="title" type="text" maxlength="120" placeholder="What should we build next?" />
+        <button type="submit">Add</button>
+      </form>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+
+      <section id="board" class="board" aria-label="Board"></section>
+    </main>
+
+    <footer class="foot">
+      <span id="version">local build</span>
+      <span aria-hidden="true">·</span>
+      <span>Built with the Agentic SDLC Workshop</span>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

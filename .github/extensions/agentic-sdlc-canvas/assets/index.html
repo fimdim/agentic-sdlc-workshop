@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-US" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agentic SDLC Workshop</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/primer.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body data-playing="false">
+    <header class="top">
+      <div class="top-row">
+        <div class="brand">
+          <h1>Agentic SDLC Workshop</h1>
+          <p class="muted">From issue to deployment with GitHub only.</p>
+        </div>
+        <div class="overall">
+          <span id="overall-text" class="muted">Loading</span>
+          <span id="overall" class="Progress" role="progressbar" aria-label="Workshop progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="overall-bar" class="Progress-item"></span>
+          </span>
+        </div>
+      </div>
+      <nav class="UnderlineNav" aria-label="View">
+        <div class="UnderlineNav-body" role="tablist">
+          <button type="button" role="tab" class="UnderlineNav-item" id="tab-guide" aria-controls="panel-guide" data-view="guide">Guide</button>
+          <button type="button" role="tab" class="UnderlineNav-item" id="tab-doctor" aria-controls="panel-doctor" data-view="doctor">Doctor</button>
+          <button type="button" role="tab" class="UnderlineNav-item" id="tab-flow" aria-controls="panel-flow" data-view="flow">Flow tracker</button>
+          <button type="button" role="tab" class="UnderlineNav-item" id="tab-simulate" aria-controls="panel-simulate" data-view="simulate">Simulate</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="panel-guide" role="tabpanel" aria-labelledby="tab-guide">
+        <div class="Box start-card">
+          <div class="Box-body toolbar">
+            <div class="grow">
+              <h2>Your workshop</h2>
+              <p id="guide-next" class="muted">Finding your next step.</p>
+            </div>
+            <button type="button" id="guide-try" class="btn">Try the simulation</button>
+            <button type="button" id="guide-resume" class="btn btn-primary" disabled>Resume workshop</button>
+          </div>
+        </div>
+        <div class="guide">
+          <aside class="sidebar" aria-label="Lessons">
+            <label class="toggle"><input type="checkbox" id="optional" /> Include the optional security lesson</label>
+            <div id="lessons" class="lesson-list"></div>
+          </aside>
+          <article id="lesson" class="lesson" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <section id="panel-doctor" role="tabpanel" aria-labelledby="tab-doctor" hidden>
+        <div class="toolbar">
+          <h2 class="grow">Doctor</h2>
+          <button type="button" id="doctor-run" class="btn btn-primary">Run the checks</button>
+        </div>
+        <div class="flash"><strong>Read-only.</strong> Checks use your GitHub CLI login. Start with blockers for your next step; checks for later lessons can wait.</div>
+        <p id="doctor-meta" class="muted meta"></p>
+        <div id="doctor-error" class="flash flash-error" role="alert" hidden></div>
+        <div id="doctor-body"></div>
+      </section>
+
+      <section id="panel-flow" role="tabpanel" aria-labelledby="tab-flow" hidden>
+        <div class="toolbar">
+          <h2 class="grow">Follow one issue</h2>
+          <label for="flow-issue" class="visually-hidden">Issue</label>
+          <select id="flow-issue" class="form-select"></select>
+          <button type="button" id="flow-pin" class="btn" disabled>Pin this issue</button>
+          <button type="button" id="flow-refresh" class="btn">Refresh</button>
+        </div>
+        <div class="flash"><strong>Read-only.</strong> The tracker reads the issue, its pull request and the Deploy workflow with your GitHub CLI login. It refreshes every 30 seconds while this tab is open.</div>
+        <p id="flow-meta" class="muted meta"></p>
+        <p id="flow-pin-meta" class="muted meta" hidden></p>
+        <div id="flow-error" class="flash flash-error" role="alert" hidden></div>
+        <div id="flow-body"></div>
+      </section>
+
+      <section id="panel-simulate" role="tabpanel" aria-labelledby="tab-simulate" hidden>
+        <div class="toolbar">
+          <h2 class="grow">Simulation</h2>
+          <button type="button" id="sim-guide" class="btn" disabled>Go to next lesson step</button>
+        </div>
+        <div class="flash"><strong>Simulation only.</strong> Nothing is read from or written to GitHub. Pick a scenario, then play it. The analyst never assigns anyone: a person hands the issue over to Copilot.</div>
+        <div class="sim-controls">
+          <div class="field"><label for="sim-scenario">Scenario</label><select id="sim-scenario" class="form-select"></select></div>
+          <div class="transport">
+            <button type="button" id="sim-play" class="btn btn-primary">Play</button>
+            <button type="button" id="sim-step" class="btn">Step</button>
+            <button type="button" id="sim-reset" class="btn">Reset</button>
+          </div>
+          <span id="sim-progress" class="muted"></span>
+        </div>
+        <p id="sim-summary" class="muted meta"></p>
+        <div class="sim-grid">
+          <section class="Box" aria-live="polite">
+            <div class="Box-header"><h2 class="Box-title">Stages</h2></div>
+            <ol id="sim-stages" class="rail"></ol>
+          </section>
+          <section class="Box">
+            <div class="Box-header"><h2 class="Box-title">What happened</h2></div>
+            <div class="Box-body">
+              <ol id="sim-log" class="log"></ol>
+              <p id="sim-empty" class="muted">Nothing yet. Press Play or Step.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="Toast toast" role="status" hidden><span id="toast-text" class="Toast-content"></span></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "agentic-sdlc",
+      "displayName": "Agentic SDLC",
+      "description": "Guides the Agentic SDLC Workshop step by step with saved progress, checks this repository with the doctor, follows one issue from idea to deployment, and simulates the flow.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": ["guide", "doctor", "flow", "simulate"],
+            "description": "guide shows the lessons and your progress; doctor checks the repository; flow follows one issue; simulate plays the flow without touching GitHub. Default: guide."
+          },
+          "scenario": {
+            "type": "string",
+            "enum": ["success", "needs-info", "changes-requested", "deploy-failed-rollback", "prompt-injection"],
+            "description": "Simulation scenario. Default: success."
+          }
+        },
+        "additionalProperties": false
+      },
+      "actions": [
+        {
+          "name": "show_view",
+          "description": "Switch the canvas between the guide, the doctor, the flow tracker and the simulation.",
+          "inputSchema": {
+            "type": "object",
+            "properties": { "view": { "type": "string", "enum": ["guide", "doctor", "flow", "simulate"] } },
+            "required": ["view"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_optional",
+          "description": "Include or leave out the optional security lesson in the guide and its progress.",
+          "inputSchema": {
+            "type": "object",
+            "properties": { "includeOptional": { "type": "boolean" } },
+            "required": ["includeOptional"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "select_lesson",
+          "description": "Open a lesson in the guide (for example analyse, assign, review, deploy, operate, security).",
+          "inputSchema": {
+            "type": "object",
+            "properties": { "lesson": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+            "required": ["lesson"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "resume",
+          "description": "Open Guide at the first unfinished step; return the lesson and exact step IDs without marking anything complete.",
+          "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+        },
+        {
+          "name": "mark_step",
+          "description": "Tick or untick one lesson step, for example analyse.3. Use it only after the person has done and verified the step.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "step": { "type": "string", "pattern": "^[a-z0-9-]+\\.\\d+$" },
+              "done": { "type": "boolean", "description": "Default: true." }
+            },
+            "required": ["step"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_progress",
+          "description": "Return the workshop progress: steps done, percent, per-lesson counts and the next step.",
+          "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+        },
+        {
+          "name": "run_doctor",
+          "description": "Run the read-only doctor: shared setup, the issue-analyst agentic workflow, the weekly report Copilot automation and the optional security checks.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "refresh_flow",
+          "description": "Read one issue and its pull request from GitHub and return the nine stage statuses. Omit issue to use the pinned issue, the current selection, or the latest issue the flow has touched, in that order.",
+          "inputSchema": {
+            "type": "object",
+            "properties": { "issue": { "type": "integer", "minimum": 1 } },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_scenario",
+          "description": "Load a simulation scenario and rewind to the start.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "scenario": { "type": "string", "enum": ["success", "needs-info", "changes-requested", "deploy-failed-rollback", "prompt-injection"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "playback",
+          "description": "Control the simulation: play, pause, step one event, or reset to the start.",
+          "inputSchema": {
+            "type": "object",
+            "properties": { "command": { "type": "string", "enum": ["play", "pause", "step", "reset"] } },
+            "required": ["command"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_state",
+          "description": "Return the current view, progress, the last doctor and flow results, and the simulation frame.",
+          "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+        }
+      ]
+    }
+  ]
+}

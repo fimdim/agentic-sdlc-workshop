@@ -99,6 +99,19 @@ test('every lesson and support doc exists, splits into steps and links to files 
   assert.deepEqual(lintDocs(ROOT), []);
 });
 
+test('docs lint allows collapsible image previews only in the root README and still checks image paths', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'sdlc-docs-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const preview = '<details>\n<summary>Guide preview</summary>\n\n![Canvas guide](guide.png)\n\n</details>\n';
+  writeFileSync(join(root, 'README.md'), preview);
+  writeFileSync(join(root, 'lesson.md'), preview);
+
+  assert.deepEqual(lintDocs(root, ['README.md']), ['README.md:4: link target does not exist: guide.png']);
+  const lessonProblems = lintDocs(root, ['lesson.md']).join('\n');
+  assert.match(lessonProblems, /raw HTML/);
+  assert.match(lessonProblems, /images are not supported/);
+});
+
 test('each lesson stays within four to eight steps and every step says what you should see', () => {
   for (const lesson of LESSONS) {
     const loaded = loadLesson(lesson);

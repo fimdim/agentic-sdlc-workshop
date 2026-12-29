@@ -15,6 +15,10 @@ person writes an issue
 
 **Start in the [GitHub Copilot app](https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app).** The Agentic SDLC canvas guides you through the workshop beside chat. Try a simulated handoff before configuring GitHub or launching a cloud agent. The same lessons are available in [Markdown](docs/00-introduction.md) if you prefer the terminal.
 
+![Guide tab showing the lesson list, workshop progress, and readiness checks for Module 4](docs/images/1-guide.png)
+
+[See the Doctor, Flow tracker, and Simulate screenshots](#more-canvas-screenshots).
+
 ## One path
 
 Everyone follows the same lessons. Each agent runs on the runner that fits its job:
@@ -73,6 +77,37 @@ The [included extension](.github/extensions/agentic-sdlc-canvas/README.md) opens
 The workshop uses [Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) wherever a model can be chosen: in chat, when you assign Copilot to an issue, and in the weekly report automation (`"model": "auto"`). Agentic workflows cannot use Fusion, so the issue-analyst workflow uses gh-aw model routing (`model: router`). [Step 4 of the introduction](docs/00-introduction.md#step-4-understand-the-cost-and-the-guardrails) lists each place. If Fusion is in the app's model picker, also try the [step-help exercise](docs/00-introduction.md#step-5-meet-the-tools).
 
 GitHub documents canvases for the GitHub Copilot app. Every lesson works from the docs and the terminal without the canvas.
+
+### More canvas screenshots
+
+Expand a preview below or open the image directly: [Doctor](docs/images/2-doctor.png), [Flow tracker](docs/images/3-flow_tracker.png), [Simulate](docs/images/4-simulate.png).
+
+<details>
+<summary>Preview Doctor</summary>
+
+**Doctor** groups read-only checks by status and explains what to do next.
+
+![Doctor tab showing an unavailable Code Quality check and a disabled weekly report automation](docs/images/2-doctor.png)
+
+</details>
+
+<details>
+<summary>Preview Flow tracker</summary>
+
+**Flow tracker** shows where a person needs to act. In this example, the deployment failed.
+
+![Flow tracker showing completed issue and pull request stages and a prompt to inspect the failed run](docs/images/3-flow_tracker.png)
+
+</details>
+
+<details>
+<summary>Preview Simulate</summary>
+
+**Simulate** replays the workflow without contacting GitHub.
+
+![Simulate tab showing the Success scenario with workflow stages beside the event log](docs/images/4-simulate.png)
+
+</details>
 
 ## Useful commands
 

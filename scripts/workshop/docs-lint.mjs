@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Checks the workshop documentation: every lesson exists and splits into steps, the Markdown stays inside the
-// subset the canvas can render, relative links point at files that exist, and the branding stays consistent.
+// Checks that lessons split into steps, Markdown fits the canvas, relative links resolve, and
+// branding stays consistent. The root README also supports images and collapsible previews.
 // Usage: node scripts/workshop/docs-lint.mjs [path ...]   (no path: every lesson, support doc and README)
 
 import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
@@ -47,6 +47,7 @@ function proseLines(text) {
 
 export function lintFile(file, root = ROOT) {
   const rel = toPosix(relative(root, file));
+  const isReadme = rel === 'README.md';
   const problems = [];
   const add = (line, message) => problems.push(`${rel}${line ? `:${line}` : ''}: ${message}`);
   if (!existsSync(file)) return [`${rel}: file is missing`];
@@ -58,8 +59,10 @@ export function lintFile(file, root = ROOT) {
   }
 
   for (const { line, text: prose } of proseLines(text)) {
-    if (/!\[[^\]]*\]\(/.test(prose)) add(line, 'images are not supported; describe what the reader sees');
-    if (/<\/?[a-zA-Z][^>]*>/.test(prose.replace(/<!--.*?-->/g, ''))) add(line, 'raw HTML; wrap placeholders in backticks');
+    if (!isReadme && /!\[[^\]]*\]\(/.test(prose)) add(line, 'images are not supported; describe what the reader sees');
+    const html = prose.replace(/<!--.*?-->/g, '');
+    const checkedHtml = isReadme ? html.replace(/<\/?(?:details|summary)>/g, '') : html;
+    if (/<\/?[a-zA-Z][^>]*>/.test(checkedHtml)) add(line, 'raw HTML; wrap placeholders in backticks');
     if (STEP_LIKE.test(prose) && !STEP_HEADING.test(prose)) add(line, 'step headings look like "## Step 1: Title"');
     for (const match of prose.matchAll(/\[[^\]]+\]\(([^)\s]+)\)/g)) {
       const target = match[1];

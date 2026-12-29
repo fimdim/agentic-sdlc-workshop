@@ -1,0 +1,1256 @@
+{
+  "api_version": "2026-03-10",
+  "note": "Snapshot of GET /agents/repos/{owner}/{repo}/automations/available-triggers and available-tools. Refresh with: npm run automations:catalog",
+  "triggers": [
+    {
+      "id": "interval",
+      "title": "Schedule",
+      "fields": [
+        {
+          "id": "cadence",
+          "required": true,
+          "enum": [
+            "hourly",
+            "daily",
+            "weekly"
+          ]
+        },
+        {
+          "id": "hour_utc",
+          "required": false
+        },
+        {
+          "id": "day_of_week",
+          "required": false
+        },
+        {
+          "id": "minute_utc",
+          "required": false,
+          "enum": [
+            0,
+            15,
+            30,
+            45
+          ]
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "issue_opened",
+      "title": "Issue opened",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "issue_labeled",
+      "title": "Issue labeled",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "labels",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workflow_run",
+      "title": "Workflow failed",
+      "fields": [
+        {
+          "id": "workflows",
+          "required": true
+        },
+        {
+          "id": "conclusions",
+          "required": true,
+          "enum": [
+            "failure"
+          ]
+        },
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_opened",
+      "title": "Pull request opened",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_synchronize",
+      "title": "Pull request synchronized",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_merged",
+      "title": "Pull request merged",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "issue_comment",
+      "title": "Issue comment created",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "body_substring",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_comment",
+      "title": "Pull request comment created",
+      "fields": [
+        {
+          "id": "comment_types",
+          "required": true,
+          "enum": [
+            "timeline_comment",
+            "review_comment"
+          ]
+        },
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "body_substring",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discussion_opened",
+      "title": "Discussion opened",
+      "fields": [
+        {
+          "id": "categories",
+          "required": false
+        },
+        {
+          "id": "body_substring",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discussion_updated",
+      "title": "Discussion updated",
+      "fields": [
+        {
+          "id": "categories",
+          "required": false
+        },
+        {
+          "id": "body_substring",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discussion_comment",
+      "title": "Discussion comment or reply created",
+      "fields": [
+        {
+          "id": "comment_types",
+          "required": false,
+          "enum": [
+            "comment",
+            "reply"
+          ]
+        },
+        {
+          "id": "categories",
+          "required": false
+        },
+        {
+          "id": "body_substring",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "issue_assigned",
+      "title": "Issue assigned",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "assignees",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_assigned",
+      "title": "Pull request assigned",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "assignees",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub_issue_added",
+      "title": "Sub-issue added",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_ready_for_review",
+      "title": "Pull request ready for review",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_labeled",
+      "title": "Pull request labeled",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "labels",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_merge_conflict",
+      "title": "Pull request merge conflict",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_review_submitted",
+      "title": "Pull request review submitted",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "states",
+          "required": true,
+          "enum": [
+            "approved",
+            "changes_requested",
+            "commented"
+          ]
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_review_requested",
+      "title": "Pull request review requested",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "issue_closed",
+      "title": "Issue closed",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "issue_reopened",
+      "title": "Issue reopened",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_closed",
+      "title": "Pull request closed",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_reopened",
+      "title": "Pull request reopened",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_converted_to_draft",
+      "title": "Pull request converted to draft",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_review_dismissed",
+      "title": "Pull request review dismissed",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_review_thread_resolved",
+      "title": "Review thread resolved",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull_request_review_thread_unresolved",
+      "title": "Review thread unresolved",
+      "fields": [
+        {
+          "id": "query",
+          "required": false
+        },
+        {
+          "id": "paths",
+          "required": false
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation_completed",
+      "title": "Automation run succeeded",
+      "fields": [
+        {
+          "id": "automation_ids",
+          "required": true
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation_failed",
+      "title": "Automation run failed",
+      "fields": [
+        {
+          "id": "automation_ids",
+          "required": true
+        },
+        {
+          "id": "reasons",
+          "required": false,
+          "enum": [
+            "reported",
+            "crashed",
+            "timed_out"
+          ]
+        },
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "code_scanning_alert",
+      "title": "Code scanning alert created",
+      "fields": [
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secret_scanning_alert",
+      "title": "Secret scanning alert created",
+      "fields": [
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dependabot_alert",
+      "title": "Dependabot alert created",
+      "fields": [
+        {
+          "id": "write_scope",
+          "required": false,
+          "enum": [
+            "trigger",
+            "repository"
+          ]
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "change_branch",
+      "scope": "write",
+      "group": "repos",
+      "title": "Change branch"
+    },
+    {
+      "id": "create_pull_request",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Create PR"
+    },
+    {
+      "id": "github/actions_get",
+      "scope": "read",
+      "group": "actions",
+      "title": "Get workflow"
+    },
+    {
+      "id": "github/actions_list",
+      "scope": "read",
+      "group": "actions",
+      "title": "List workflows"
+    },
+    {
+      "id": "github/add_issue_comment",
+      "scope": "write",
+      "group": "issues",
+      "title": "Add PR or issue comment"
+    },
+    {
+      "id": "github/add_issue_comment_reaction",
+      "scope": "write",
+      "group": "issues",
+      "title": "Add issue or PR comment reaction"
+    },
+    {
+      "id": "github/add_issue_reaction",
+      "scope": "write",
+      "group": "issues",
+      "title": "Add issue or PR reaction"
+    },
+    {
+      "id": "github/add_pull_request_review_comment",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Add PR review comment"
+    },
+    {
+      "id": "github/add_pull_request_review_comment_reaction",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Add PR review comment reaction"
+    },
+    {
+      "id": "github/add_reply_to_pull_request_comment",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Reply to PR review comment"
+    },
+    {
+      "id": "github/add_sub_issue",
+      "scope": "write",
+      "group": "issues",
+      "title": "Add sub-issue"
+    },
+    {
+      "id": "github/assign_copilot_to_issue_with_intent",
+      "scope": "write",
+      "group": "issues",
+      "title": "Assign Copilot to issue"
+    },
+    {
+      "id": "github/create_issue",
+      "scope": "write",
+      "group": "issues",
+      "title": "Create issue"
+    },
+    {
+      "id": "github/create_pull_request_review",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Create review"
+    },
+    {
+      "id": "github/delete_pending_pull_request_review",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Delete pending review"
+    },
+    {
+      "id": "github/discussion_comment_write",
+      "scope": "write",
+      "group": "discussions",
+      "title": "Create, update or delete discussion comment"
+    },
+    {
+      "id": "github/get_automation",
+      "scope": "read",
+      "group": "automations",
+      "title": "Get automation"
+    },
+    {
+      "id": "github/get_automation_revision",
+      "scope": "read",
+      "group": "automations",
+      "title": "Get automation revision"
+    },
+    {
+      "id": "github/get_code_scanning_alert",
+      "scope": "read",
+      "group": "code-security",
+      "title": "Get code scanning alert"
+    },
+    {
+      "id": "github/get_commit",
+      "scope": "read",
+      "group": "repos",
+      "title": "Get commit"
+    },
+    {
+      "id": "github/get_discussion",
+      "scope": "read",
+      "group": "discussions",
+      "title": "Read discussion"
+    },
+    {
+      "id": "github/get_discussion_comments",
+      "scope": "read",
+      "group": "discussions",
+      "title": "List discussion comments"
+    },
+    {
+      "id": "github/get_file_contents",
+      "scope": "read",
+      "group": "repos",
+      "title": "Get file"
+    },
+    {
+      "id": "github/get_job_logs",
+      "scope": "read",
+      "group": "actions",
+      "title": "Get job logs"
+    },
+    {
+      "id": "github/get_label",
+      "scope": "read",
+      "group": "labels",
+      "title": "Get label"
+    },
+    {
+      "id": "github/get_tag",
+      "scope": "read",
+      "group": "repos",
+      "title": "Get tag"
+    },
+    {
+      "id": "github/hide_issue_comment",
+      "scope": "write",
+      "group": "issues",
+      "title": "Hide PR or issue comment"
+    },
+    {
+      "id": "github/hide_pull_request_review",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Hide PR review"
+    },
+    {
+      "id": "github/hide_pull_request_review_comment",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Hide PR review comment"
+    },
+    {
+      "id": "github/issue_artifact_read",
+      "scope": "read",
+      "group": "issues",
+      "title": "Read issue artifacts"
+    },
+    {
+      "id": "github/issue_artifact_write",
+      "scope": "write",
+      "group": "issues",
+      "title": "Write issue artifacts"
+    },
+    {
+      "id": "github/issue_read",
+      "scope": "read",
+      "group": "issues",
+      "title": "Read issue"
+    },
+    {
+      "id": "github/list_automation_revisions",
+      "scope": "read",
+      "group": "automations",
+      "title": "List automation revisions"
+    },
+    {
+      "id": "github/list_automations",
+      "scope": "read",
+      "group": "automations",
+      "title": "List automations"
+    },
+    {
+      "id": "github/list_available_automation_tools",
+      "scope": "read",
+      "group": "automations",
+      "title": "List available automation tools"
+    },
+    {
+      "id": "github/list_available_automation_triggers",
+      "scope": "read",
+      "group": "automations",
+      "title": "List available automation triggers"
+    },
+    {
+      "id": "github/list_branches",
+      "scope": "read",
+      "group": "repos",
+      "title": "List branches"
+    },
+    {
+      "id": "github/list_code_scanning_alerts",
+      "scope": "read",
+      "group": "code-security",
+      "title": "List code scanning alerts"
+    },
+    {
+      "id": "github/list_commits",
+      "scope": "read",
+      "group": "repos",
+      "title": "List commits"
+    },
+    {
+      "id": "github/list_discussion_categories",
+      "scope": "read",
+      "group": "discussions",
+      "title": "List discussion categories"
+    },
+    {
+      "id": "github/list_discussions",
+      "scope": "read",
+      "group": "discussions",
+      "title": "List discussions"
+    },
+    {
+      "id": "github/list_issue_fields",
+      "scope": "read",
+      "group": "issues",
+      "title": "List issue fields"
+    },
+    {
+      "id": "github/list_issue_types",
+      "scope": "read",
+      "group": "issues",
+      "title": "List issue types"
+    },
+    {
+      "id": "github/list_issues",
+      "scope": "read",
+      "group": "issues",
+      "title": "List issues"
+    },
+    {
+      "id": "github/list_label",
+      "scope": "read",
+      "group": "labels",
+      "title": "List labels"
+    },
+    {
+      "id": "github/list_pull_requests",
+      "scope": "read",
+      "group": "pull-requests",
+      "title": "List PRs"
+    },
+    {
+      "id": "github/list_tags",
+      "scope": "read",
+      "group": "repos",
+      "title": "List tags"
+    },
+    {
+      "id": "github/merge_pull_request",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Merge PR"
+    },
+    {
+      "id": "github/pull_request_artifact_read",
+      "scope": "read",
+      "group": "pull-requests",
+      "title": "Read PR artifacts"
+    },
+    {
+      "id": "github/pull_request_artifact_write",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Write PR artifacts"
+    },
+    {
+      "id": "github/pull_request_read",
+      "scope": "read",
+      "group": "pull-requests",
+      "title": "Read PR"
+    },
+    {
+      "id": "github/remove_issue_comment_reaction",
+      "scope": "write",
+      "group": "issues",
+      "title": "Remove issue or PR comment reaction"
+    },
+    {
+      "id": "github/remove_issue_reaction",
+      "scope": "write",
+      "group": "issues",
+      "title": "Remove issue or PR reaction"
+    },
+    {
+      "id": "github/remove_pull_request_review_comment_reaction",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Remove PR review comment reaction"
+    },
+    {
+      "id": "github/remove_sub_issue",
+      "scope": "write",
+      "group": "issues",
+      "title": "Remove sub-issue"
+    },
+    {
+      "id": "github/reprioritize_sub_issue",
+      "scope": "write",
+      "group": "issues",
+      "title": "Reprioritize sub-issue"
+    },
+    {
+      "id": "github/request_pull_request_reviewers",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Request reviewers"
+    },
+    {
+      "id": "github/resolve_review_thread",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Resolve thread"
+    },
+    {
+      "id": "github/search_code",
+      "scope": "read",
+      "group": "repos",
+      "title": "Search code"
+    },
+    {
+      "id": "github/search_issues",
+      "scope": "read",
+      "group": "issues",
+      "title": "Search issues"
+    },
+    {
+      "id": "github/search_pull_requests",
+      "scope": "read",
+      "group": "pull-requests",
+      "title": "Search PRs"
+    },
+    {
+      "id": "github/set_issue_fields",
+      "scope": "write",
+      "group": "issues",
+      "title": "Set issue fields"
+    },
+    {
+      "id": "github/submit_pending_pull_request_review",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Submit pending review"
+    },
+    {
+      "id": "github/unhide_issue_comment",
+      "scope": "write",
+      "group": "issues",
+      "title": "Unhide PR or issue comment"
+    },
+    {
+      "id": "github/unhide_pull_request_review",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Unhide PR review"
+    },
+    {
+      "id": "github/unhide_pull_request_review_comment",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Unhide PR review comment"
+    },
+    {
+      "id": "github/unresolve_review_thread",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Unresolve thread"
+    },
+    {
+      "id": "github/update_automation",
+      "scope": "write",
+      "group": "automations",
+      "title": "Update automation"
+    },
+    {
+      "id": "github/update_issue_assignees",
+      "scope": "write",
+      "group": "issues",
+      "title": "Update issue or PR assignees"
+    },
+    {
+      "id": "github/update_issue_body",
+      "scope": "write",
+      "group": "issues",
+      "title": "Update issue body"
+    },
+    {
+      "id": "github/update_issue_comment",
+      "scope": "write",
+      "group": "issues",
+      "title": "Update PR or issue comment"
+    },
+    {
+      "id": "github/update_issue_labels",
+      "scope": "write",
+      "group": "issues",
+      "title": "Update issue or PR labels"
+    },
+    {
+      "id": "github/update_issue_milestone",
+      "scope": "write",
+      "group": "issues",
+      "title": "Update issue or PR milestone"
+    },
+    {
+      "id": "github/update_issue_state",
+      "scope": "write",
+      "group": "issues",
+      "title": "Update issue state"
+    },
+    {
+      "id": "github/update_issue_title",
+      "scope": "write",
+      "group": "issues",
+      "title": "Update issue title"
+    },
+    {
+      "id": "github/update_issue_type",
+      "scope": "write",
+      "group": "issues",
+      "title": "Update issue type"
+    },
+    {
+      "id": "github/update_pull_request_body",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Update PR body"
+    },
+    {
+      "id": "github/update_pull_request_draft_state",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Update PR draft state"
+    },
+    {
+      "id": "github/update_pull_request_title",
+      "scope": "write",
+      "group": "pull-requests",
+      "title": "Update PR title"
+    },
+    {
+      "id": "propose_automation_update",
+      "scope": "write",
+      "group": "automations",
+      "title": "Propose automation update"
+    },
+    {
+      "id": "report_progress",
+      "scope": "write",
+      "group": "repos",
+      "title": "Commit and push changes"
+    },
+    {
+      "id": "retry_workflow_run",
+      "scope": "write",
+      "group": "actions",
+      "title": "Retry workflow run"
+    },
+    {
+      "id": "upload_attachment",
+      "scope": "write",
+      "group": "issues",
+      "title": "Upload attachment"
+    }
+  ]
+}
